@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjeev G | Performance Marketer</title>
+<meta name="description" content="Performance Marketer specializing in D2C & Lead Generation. ₹81L+ Revenue Generated, 21,000+ Leads, 6.19x ROAS. Meta & Google Ads expert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05050a;--bg2:#08080f;--bg3:#0d0d1a;--bg4:#121220;
+  --surface:rgba(255,255,255,0.028);--surface2:rgba(255,255,255,0.05);
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+  --text:#f0f0f8;--text2:#9090a8;--text3:#52526a;
+  --accent:#00f5aa;--accent2:#6c6ff5;--accent3:#f5a623;
+  --ag:rgba(0,245,170,0.13);--a2g:rgba(108,111,245,0.13);
+  --font:'Outfit',sans-serif;--serif:'Instrument Serif',serif;
+  --r:12px;--r2:18px;--r3:26px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;line-height:1.6;cursor:none}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform 0.15s,width 0.2s,height 0.2s}
+#curR{position:fixed;width:34px;height:34px;border:1.5px solid rgba(0,245,170,0.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width 0.25s,height 0.25s,border-color 0.2s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.2rem,5vw,4rem);background:rgba(5,5,10,0.6);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--border);transition:background 0.4s}
+nav.scrolled{background:rgba(5,5,10,0.9)}
+.nav-logo{font-size:1.05rem;font-weight:900;letter-spacing:-0.04em;color:var(--text);text-decoration:none}
+.nav-logo .dot{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:0.15rem}
+.nav-links a{font-size:0.76rem;font-weight:500;color:var(--text2);text-decoration:none;letter-spacing:0.07em;text-transform:uppercase;padding:6px 12px;border-radius:8px;transition:color 0.2s,background 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);background:var(--ag)}
+.nav-cta{background:var(--accent)!important;color:#000!important;font-weight:700!important;padding:7px 18px!important;border-radius:9px!important}
+.nav-cta:hover{opacity:0.88;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger span{display:block;height:2px;background:var(--text);border-radius:2px;transition:0.3s}
+.hamburger span:nth-child(1){width:22px}.hamburger span:nth-child(2){width:15px}.hamburger span:nth-child(3){width:22px}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px clamp(1.2rem,5vw,4rem) 80px;position:relative;overflow:hidden}
+.h-bg{position:absolute;inset:0;pointer-events:none}
+.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,170,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,170,0.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 65% 55% at 50% 50%,black 15%,transparent 80%);animation:gridMove 25s linear infinite}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:72px 72px}}
+.h-orb1{position:absolute;width:650px;height:650px;background:radial-gradient(circle,rgba(108,111,245,0.11) 0%,transparent 65%);top:-180px;right:-80px;border-radius:50%;animation:o1 14s ease-in-out infinite}
+.h-orb2{position:absolute;width:480px;height:480px;background:radial-gradient(circle,rgba(0,245,170,0.08) 0%,transparent 65%);bottom:-80px;left:-60px;border-radius:50%;animation:o2 18s ease-in-out infinite}
+@keyframes o1{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,28px)}}
+@keyframes o2{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-22px)}}
+
+.h-inner{position:relative;z-index:1;max-width:1000px}
+.h-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(0,245,170,0.06);border:1px solid rgba(0,245,170,0.18);color:var(--accent);font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:2rem;animation:sD 0.8s cubic-bezier(0.22,1,0.36,1) both}
+.h-badge .ping{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:ping 2.2s ease infinite;flex-shrink:0}
+@keyframes ping{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(1.4)}}
+@keyframes sD{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sU{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+.h-name{font-size:clamp(3.2rem,9.5vw,7.5rem);font-weight:900;line-height:0.9;letter-spacing:-0.05em;animation:sU 0.9s 0.1s cubic-bezier(0.22,1,0.36,1) both}
+.h-name .line1{display:block;color:var(--text)}
+.h-name .line2{display:block;-webkit-text-stroke:2px var(--accent);color:transparent}
+.h-role{font-family:var(--serif);font-size:clamp(1rem,2.5vw,1.5rem);font-style:italic;color:var(--text2);margin-top:1.2rem;animation:sU 0.9s 0.2s cubic-bezier(0.22,1,0.36,1) both}
+.h-desc{font-size:clamp(0.9rem,1.4vw,1.05rem);color:var(--text2);font-weight:300;max-width:500px;margin-top:0.85rem;line-height:1.8;animation:sU 0.9s 0.3s cubic-bezier(0.22,1,0.36,1) both}
+
+.h-stats{display:flex;border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden;width:fit-content;margin-top:2.5rem;animation:sU 0.9s 0.4s cubic-bezier(0.22,1,0.36,1) both}
+.hst{padding:1.4rem 2.2rem;border-right:1px solid var(--border2);background:var(--surface);position:relative;transition:background 0.3s}
+.hst:last-child{border-right:none}
+.hst:hover{background:var(--surface2)}
+.hst::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.hst:hover::after{transform:scaleX(1)}
+.hst .sv{font-size:clamp(1.5rem,2.8vw,2rem);font-weight:900;letter-spacing:-0.04em;color:var(--accent);line-height:1}
+.hst .sl{font-size:0.68rem;color:var(--text3);letter-spacing:0.09em;text-transform:uppercase;margin-top:4px;font-weight:500}
+
+.h-btns{display:flex;gap:0.85rem;flex-wrap:wrap;margin-top:2.2rem;animation:sU 0.9s 0.5s cubic-bezier(0.22,1,0.36,1) both}
+.scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text3);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;animation:fadeI 1s 1.3s both}
+.scroll-bar{width:1px;height:48px;background:linear-gradient(to bottom,var(--accent),transparent);animation:sBar 2.5s 1.6s ease infinite}
+@keyframes sBar{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fadeI{from{opacity:0}to{opacity:1}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:12px 26px;border-radius:11px;font-family:var(--font);font-weight:600;font-size:0.86rem;cursor:pointer;text-decoration:none;border:none;transition:transform 0.22s cubic-bezier(0.22,1,0.36,1),box-shadow 0.22s,background 0.2s,color 0.2s,border-color 0.2s;letter-spacing:0.01em}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{box-shadow:0 10px 32px rgba(0,245,170,0.32)}
+.btn-sec{background:var(--surface);color:var(--text);border:1px solid var(--border2)}
+.btn-sec:hover{border-color:var(--accent);color:var(--accent);background:var(--ag)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-wa:hover{box-shadow:0 10px 28px rgba(37,211,102,0.32)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+
+/* SHARED SECTION */
+.sec{padding:clamp(65px,9vw,115px) clamp(1.2rem,5vw,4rem)}
+.alt{background:var(--bg2)}
+.eyebrow{font-size:0.66rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.9rem}
+.sec-title{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:900;letter-spacing:-0.04em;line-height:1.05}
+.sec-body{color:var(--text2);font-size:0.96rem;font-weight:300;max-width:480px;margin-top:0.65rem;line-height:1.8}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 0.68s cubic-bezier(0.22,1,0.36,1),transform 0.68s cubic-bezier(0.22,1,0.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:0.08s}.rv.d2{transition-delay:0.16s}.rv.d3{transition-delay:0.24s}.rv.d4{transition-delay:0.32s}
+
+/* METRICS GRID */
+.m4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:var(--r3);overflow:hidden;margin-top:2.8rem}
+.m4c{background:var(--bg2);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:background 0.3s}
+.m4c:hover{background:var(--bg3)}
+.m4c::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity 0.35s}
+.m4c:hover::before{opacity:1}
+.m4c .mn{font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:900;letter-spacing:-0.04em;color:var(--accent);line-height:1}
+.m4c .ml{font-size:0.78rem;color:var(--text2);margin-top:5px}
+.m4c .ms{font-size:0.65rem;color:var(--text3);margin-top:2px;letter-spacing:0.04em}
+
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden;background:linear-gradient(135deg,rgba(0,245,170,0.03),rgba(108,111,245,0.03));margin-top:2.2rem}
+.pc{padding:1.6rem 1.8rem;border-right:1px solid var(--border)}
+.pc:last-child{border-right:none}
+.pc .pv{font-size:1.55rem;font-weight:900;letter-spacing:-0.03em;color:var(--text)}
+.pc .pl{font-size:0.68rem;color:var(--text3);margin-top:3px;letter-spacing:0.07em;text-transform:uppercase}
+
+/* ABOUT */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center;margin-top:2.8rem}
+.about-p{font-size:1rem;color:var(--text2);font-weight:300;line-height:1.85}
+.pills{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1.8rem}
+.pill{font-size:0.74rem;font-weight:500;padding:5px 13px;border-radius:100px;background:var(--surface);border:1px solid var(--border2);color:var(--text2);transition:border-color 0.2s,color 0.2s,background 0.2s;cursor:default}
+.pill:hover{border-color:var(--accent);color:var(--accent);background:var(--ag)}
+.abox{display:flex;flex-direction:column;gap:1px;background:var(--border);border-radius:var(--r2);overflow:hidden}
+.ar{display:flex;align-items:center;gap:1.1rem;padding:1.3rem 1.4rem;background:var(--bg3);transition:background 0.2s}
+.ar:hover{background:var(--bg4)}
+.ai{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ai.g{background:rgba(0,245,170,0.09)}.ai.p{background:rgba(108,111,245,0.09)}.ai.o{background:rgba(245,166,35,0.09)}
+.at strong{font-size:0.85rem;font-weight:600;display:block;color:var(--text)}
+.at span{font-size:0.72rem;color:var(--text2)}
+
+/* CASE STUDY HEADER */
+.cst{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.2rem}
+.pbadge{display:inline-flex;align-items:center;gap:7px;font-size:0.66rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);background:var(--bg4);border:1px solid var(--border2);padding:6px 13px;border-radius:100px}
+.pbadge .d{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ACCORDION */
+.acc-list{display:flex;flex-direction:column;gap:0.85rem}
+.acc-card{border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;background:var(--bg2);transition:border-color 0.3s,box-shadow 0.3s;position:relative}
+.acc-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,var(--accent),var(--accent2));opacity:0;transition:opacity 0.3s}
+.acc-card:hover{border-color:var(--border2)}
+.acc-card.open{border-color:rgba(0,245,170,0.22);box-shadow:0 0 36px rgba(0,245,170,0.06)}
+.acc-card.open::before{opacity:1}
+
+/* TRIGGER — KEY FIX: consistent grid layout */
+.acc-head{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:1rem;padding:1.4rem 1.6rem;cursor:pointer;user-select:none;transition:background 0.2s}
+.acc-head:hover{background:rgba(255,255,255,0.018)}
+.acc-num{font-size:0.68rem;font-weight:800;letter-spacing:0.1em;color:var(--accent);background:rgba(0,245,170,0.09);border:1px solid rgba(0,245,170,0.18);padding:4px 0;border-radius:7px;text-align:center;white-space:nowrap;width:44px}
+.acc-info{min-width:0}
+.acc-title{font-size:0.97rem;font-weight:700;letter-spacing:-0.01em;color:var(--text);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-summary{font-size:0.75rem;color:var(--text2);margin-top:3px;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center}
+.achip{font-size:0.65rem;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--bg4);border:1px solid var(--border);color:var(--text3);letter-spacing:0.04em;text-transform:uppercase}
+.acc-side{display:flex;align-items:center;gap:0.65rem;flex-shrink:0}
+.acc-tags{display:flex;gap:0.3rem;flex-wrap:nowrap}
+.acc-tag{font-size:0.6rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--bg4);border:1px solid var(--border);color:var(--text3);white-space:nowrap}
+.acc-toggle{width:30px;height:30px;border-radius:50%;background:var(--bg4);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.25s,color 0.25s,transform 0.35s cubic-bezier(0.22,1,0.36,1);color:var(--text2);font-size:1.1rem;font-weight:300;line-height:1}
+.acc-card.open .acc-toggle{background:var(--ag);border-color:rgba(0,245,170,0.28);color:var(--accent);transform:rotate(45deg)}
+
+.acc-body{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1)}
+.acc-card.open .acc-body{max-height:6000px}
+.acc-content{padding:0 1.6rem 1.8rem;border-top:1px solid var(--border)}
+
+/* INNER CONTENT */
+.pmeta{display:flex;gap:2.2rem;flex-wrap:wrap;padding:1.1rem 0 1.4rem;border-bottom:1px solid var(--border)}
+.pmi .pml{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:2px}
+.pmi .pmv{font-size:0.82rem;font-weight:600;color:var(--text)}
+
+.pblocks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.85rem;margin-top:1.4rem}
+.pblock{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.2rem;transition:border-color 0.2s}
+.pblock:hover{border-color:var(--border2)}
+.pbh{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:5px}
+.pbh.gn{color:var(--accent)}.pbh.pu{color:var(--accent2)}.pbh.or{color:var(--accent3)}
+.pbb{font-size:0.78rem;color:var(--text2);line-height:1.7}
+.pbb ul{padding-left:1rem}.pbb li{margin-bottom:2px}
+
+.presults{display:flex;gap:1px;background:var(--border);border-radius:var(--r2);overflow:hidden;margin-top:1.4rem}
+.prs{flex:1;background:linear-gradient(135deg,rgba(0,245,170,0.05),rgba(108,111,245,0.05));padding:1.2rem 1.3rem;border-right:1px solid var(--border);text-align:center}
+.prs:last-child{border-right:none}
+.prs .prl{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:3px}
+.prs .prv{font-size:1.2rem;font-weight:900;letter-spacing:-0.03em;color:var(--accent)}
+
+.mrow{display:grid;gap:0.85rem;margin-top:1.4rem}
+.mrow.c4{grid-template-columns:repeat(4,1fr)}.mrow.c2{grid-template-columns:1fr 1fr}.mrow.c1{grid-template-columns:1fr 1fr}
+.mcrd{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1rem;transition:border-color 0.2s}
+.mcrd:hover{border-color:var(--border2)}
+.mch{font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem}
+.mcs{display:flex;flex-direction:column;gap:2px;margin-bottom:0.8rem}
+.mcs span{font-size:0.76rem;color:var(--text2)}.mcs strong{color:var(--text)}
+
+.ibox{
+  background:var(--bg);
+  border:1.5px dashed rgba(255,255,255,0.09);
+  border-radius:var(--r);
+  padding:0.75rem;
+  min-height:280px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  text-align:center;
+  cursor:zoom-in;
+  transition:border-color 0.25s, background 0.2s, transform 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.ibox::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(0,245,170,0.05), transparent 70%);
+  opacity:0;
+  transition:opacity 0.3s;
+  pointer-events:none;
+}
+.ibox:hover{
+  border-color:rgba(0,245,170,0.4);
+  transform:translateY(-2px);
+}
+.ibox:hover::before{opacity:1}
+
+.ibox .ii,
+.ibox .il{
+  display:none;
+}
+
+.ibox img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+  border-radius:8px;
+  position:relative;
+  z-index:1;
+}
+
+.ibox .ic{
+  font-size:0.62rem;
+  color:var(--text3);
+  letter-spacing:0.07em;
+  text-transform:uppercase;
+  position:relative;
+  z-index:1;
+}
+.achips{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1.1rem}
+.achip2{font-size:0.71rem;font-weight:500;padding:4px 11px;border-radius:6px;background:var(--surface);border:1px solid var(--border);color:var(--text2)}
+
+/* PROCESS */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:2.8rem}
+.pcrd{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:1.8rem 1.4rem;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.3s cubic-bezier(0.22,1,0.36,1),box-shadow 0.3s}
+.pcrd::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);transform-origin:left}
+.pcrd:hover{border-color:rgba(0,245,170,0.2);transform:translateY(-5px);box-shadow:0 18px 46px rgba(0,0,0,0.3),0 0 28px rgba(0,245,170,0.07)}.pcrd:hover::after{transform:scaleX(1)}
+.pn{font-size:3.2rem;font-weight:900;letter-spacing:-0.06em;color:rgba(0,245,170,0.07);line-height:1;margin-bottom:1.1rem}
+.pcrd h3{font-size:0.95rem;font-weight:700;letter-spacing:-0.01em;margin-bottom:0.45rem}
+.pcrd p{font-size:0.79rem;color:var(--text2);line-height:1.7}
+
+/* SKILLS */
+.sgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:0.9rem;margin-top:2.8rem}
+.stile{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem 0.9rem;text-align:center;transition:border-color 0.25s,transform 0.25s cubic-bezier(0.22,1,0.36,1),box-shadow 0.25s;cursor:default}
+.stile:hover{border-color:rgba(0,245,170,0.28);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.2),0 0 18px rgba(0,245,170,0.07)}
+.sti{font-size:1.6rem;margin-bottom:0.55rem}
+.stn{font-size:0.8rem;font-weight:700;letter-spacing:-0.01em}
+.sts{font-size:0.65rem;color:var(--text3);margin-top:2px}
+
+/* CONTACT */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+.ch{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;letter-spacing:-0.04em;line-height:1.05}
+.ch em{font-style:normal;color:var(--accent)}
+.cs2{color:var(--text2);font-size:0.92rem;font-weight:300;margin:0.65rem 0 1.8rem;max-width:360px;line-height:1.8}
+.cbox{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r3);padding:2.2rem;display:flex;flex-direction:column;gap:0.9rem}
+.clink{display:flex;align-items:center;gap:1rem;padding:0.95rem 1.1rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);text-decoration:none;color:var(--text);transition:border-color 0.2s,transform 0.22s cubic-bezier(0.22,1,0.36,1)}
+.clink:hover{border-color:var(--accent);transform:translateX(5px)}
+.cico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.cico.g{background:rgba(0,245,170,0.09)}.cico.p{background:rgba(108,111,245,0.09)}.cico.w{background:rgba(37,211,102,0.09)}
+.ctxt strong{font-size:0.82rem;font-weight:600;display:block}
+.ctxt span{font-size:0.71rem;color:var(--text2)}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.93);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.28s}
+.lb.open{opacity:1;pointer-events:all}
+.lb img{max-width:88vw;max-height:82vh;border-radius:14px;transform:scale(0.9);transition:transform 0.32s cubic-bezier(0.22,1,0.36,1)}
+.lb.open img{transform:scale(1)}
+.lbx{position:absolute;top:1.4rem;right:1.4rem;width:42px;height:42px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;color:var(--text2);transition:background 0.2s}
+.lbx:hover{background:rgba(255,255,255,0.13)}
+.lbcap{position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);font-size:0.72rem;color:var(--text2);letter-spacing:0.08em;text-transform:uppercase;background:rgba(5,5,10,0.85);padding:6px 16px;border-radius:100px;white-space:nowrap}
+
+/* FOOTER */
+footer{padding:1.8rem clamp(1.2rem,5vw,4rem);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fn{font-size:0.7rem;color:var(--text3);max-width:560px;line-height:1.6}
+.fl{font-size:0.9rem;font-weight:900;letter-spacing:-0.03em}
+.fl span{color:var(--accent)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .m4{grid-template-columns:repeat(2,1fr)}
+  .proof{grid-template-columns:repeat(2,1fr)}
+  .proof .pc:nth-child(2){border-right:none}
+  .proof .pc{border-bottom:1px solid var(--border)}
+  .proof .pc:nth-child(3),.proof .pc:nth-child(4){border-bottom:none}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .sgrid{grid-template-columns:repeat(3,1fr)}
+  .pblocks{grid-template-columns:1fr 1fr}
+  .mrow.c4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .ag,.cgrid{grid-template-columns:1fr;gap:2.2rem}
+  .acc-tags{display:none}
+  .h-stats{width:100%}
+}
+@media(max-width:768px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:rgba(5,5,10,0.97);padding:1.4rem clamp(1.2rem,5vw,4rem);border-bottom:1px solid var(--border);gap:0.2rem}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .m4{grid-template-columns:1fr 1fr}
+  .pgrid,.sgrid{grid-template-columns:repeat(2,1fr)}
+  .pblocks{grid-template-columns:1fr}
+  .presults{flex-direction:column;gap:0}
+  .prs{border-right:none;border-bottom:1px solid var(--border)}
+  .prs:last-child{border-bottom:none}
+  .mrow.c4,.mrow.c2{grid-template-columns:1fr 1fr}
+  .mrow.c1{grid-template-columns:1fr}
+  /* On mobile, allow text to wrap in title */
+  .acc-title{white-space:normal}
+  .acc-head{grid-template-columns:44px 1fr auto;gap:0.7rem}
+}
+@media(max-width:480px){
+  .m4{grid-template-columns:1fr}
+  .proof{grid-template-columns:1fr}
+  .proof .pc{border-right:none;border-bottom:1px solid var(--border)}
+  .proof .pc:last-child{border-bottom:none}
+  .pgrid,.sgrid{grid-template-columns:1fr}
+  .h-stats{flex-direction:column}
+  .hst{border-right:none;border-bottom:1px solid var(--border2)}
+  .hst:last-child{border-bottom:none}
+  .mrow.c4,.mrow.c2{grid-template-columns:1fr}
+}
+/* FIX IMAGE DISPLAY */
+
+.ibox img{
+  width:100% !important;
+  height:220px !important;
+  object-fit:cover;
+  border-radius:8px;
+  display:block !important;
+}
+
+.ibox .ii,
+.ibox .il{
+  display:none !important;
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">SG<span class="dot">.</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#snapshot">Results</a>
+    <a href="#about">About</a>
+    <a href="#d2c">D2C</a>
+    <a href="#leadgen">Lead Gen</a>
+    <a href="#google">Google</a>
+    <a href="#process">Process</a>
+    <a href="#contact" class="nav-cta">Hire Me →</a>
+  </div>
+  <div class="hamburger" id="ham" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-bg">
+    <div class="h-grid"></div>
+    <div class="h-orb1"></div>
+    <div class="h-orb2"></div>
+  </div>
+  <div class="h-inner">
+    <div class="h-badge"><span class="ping"></span>Available for Projects</div>
+    <h1 class="h-name"><span class="line1">SANJEEV</span><span class="line2">G.</span></h1>
+    <p class="h-role">Performance Marketer</p>
+    <p class="h-desc">Scaling D2C &amp; Lead Generation brands using Meta &amp; Google Ads — with data-driven precision and creative obsession.</p>
+    <div class="h-stats rv d1">
+      <div class="hst"><div class="sv">₹81L+</div><div class="sl">Revenue Generated</div></div>
+      <div class="hst"><div class="sv">21,000+</div><div class="sl">Leads Generated</div></div>
+      <div class="hst"><div class="sv">6.19x</div><div class="sl">Peak ROAS</div></div>
+      <div class="hst"><div class="sv">₹30L+</div><div class="sl">Ad Spend Managed</div></div>
+    </div>
+    <div class="h-btns">
+      <a href="#d2c" class="btn btn-primary">View Case Studies →</a>
+      <a href="#contact" class="btn btn-sec">Let's Talk</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="scroll-bar"></div><span>Scroll</span></div>
+</section>
+
+<!-- SNAPSHOT -->
+<section id="snapshot" class="sec">
+  <div class="eyebrow">Performance Overview</div>
+  <h2 class="sec-title rv">Numbers that speak.</h2>
+  <p class="sec-body rv d1">Real results. Verified metrics. Zero fluff.</p>
+  <div class="m4 rv d2">
+    <div class="m4c"><div class="mn">₹81L+</div><div class="ml">Revenue Generated</div><div class="ms">D2C E-commerce</div></div>
+    <div class="m4c"><div class="mn">6.19x</div><div class="ml">ROAS Achieved</div><div class="ms">Google Ads Peak</div></div>
+    <div class="m4c"><div class="mn">21,000+</div><div class="ml">Leads Generated</div><div class="ms">Across Campaigns</div></div>
+    <div class="m4c"><div class="mn">₹30L+</div><div class="ml">Ad Spend Managed</div><div class="ms">Meta &amp; Google</div></div>
+  </div>
+  <div class="proof rv d3">
+    <div class="pc"><div class="pv">₹30L+</div><div class="pl">Ad Spend Managed</div></div>
+    <div class="pc"><div class="pv">6,000+</div><div class="pl">Purchases Generated</div></div>
+    <div class="pc"><div class="pv">5x+</div><div class="pl">Peak ROAS Achieved</div></div>
+    <div class="pc" style="border-right:none"><div class="pv">20K+</div><div class="pl">Leads Delivered</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec alt">
+  <div class="eyebrow">About Me</div>
+  <div class="ag">
+    <div>
+      <h2 class="sec-title rv">Data-driven.<br><span style="font-family:var(--serif);font-style:italic;color:var(--accent)">Result-obsessed.</span></h2>
+      <p class="about-p rv d1" style="margin-top:1.3rem">I specialize in scaling D2C e-commerce and lead generation businesses using performance marketing. I focus on data-driven decision making, creative testing, and funnel optimization to drive profitable growth across Meta and Google Ads.</p>
+      <div class="pills rv d2">
+        <span class="pill">Meta Ads</span><span class="pill">Google Ads</span><span class="pill">Funnel Strategy</span>
+        <span class="pill">Creative Testing</span><span class="pill">A/B Testing</span><span class="pill">Retargeting</span>
+        <span class="pill">Scaling</span><span class="pill">Analytics</span><span class="pill">Performance Max</span>
+      </div>
+    </div>
+    <div class="abox rv d2">
+      <div class="ar"><div class="ai g">📊</div><div class="at"><strong>Data-Driven Optimization</strong><span>Every decision backed by verified campaign data</span></div></div>
+      <div class="ar"><div class="ai p">🎯</div><div class="at"><strong>Audience Precision</strong><span>Laser-targeted segmentation, lookalikes &amp; retargeting</span></div></div>
+      <div class="ar"><div class="ai g">🧪</div><div class="at"><strong>Creative Testing Framework</strong><span>Systematic testing to surface winners fast</span></div></div>
+      <div class="ar"><div class="ai o">📈</div><div class="at"><strong>Profitable Scaling</strong><span>Scale spend without sacrificing ROAS</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- D2C CASE STUDIES -->
+<section id="d2c" class="sec">
+  <div class="cst">
+    <div><div class="eyebrow">Case Studies</div><h2 class="sec-title rv">D2C E-Commerce</h2></div>
+    <div class="pbadge rv"><span class="d"></span>Meta Ads</div>
+  </div>
+  <div class="acc-list" id="d2cList">
+
+    <!-- 01 Men's Apparel -->
+    <div class="acc-card open" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">01</span>
+        <div class="acc-info">
+          <div class="acc-title">D2C Men's Apparel Brand</div>
+          <div class="acc-summary"><span>₹34L Revenue</span><span class="achip">1,450 Purchases</span><span class="achip">3.3x ROAS</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Meta Ads</span><span class="acc-tag">D2C</span><span class="acc-tag">Scaling</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Campaign Execution &amp; Optimization</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Conversion (Purchase)</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Meta Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Scale purchases profitably while maintaining a stable ROAS using Meta Ads conversion campaigns.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">Initial campaigns underperformed with low ROAS and inconsistent conversions due to poor audience structure and lack of creative testing.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Rebuilt campaign structure for budget allocation</li><li>Tested multiple creative angles to find winners</li><li>Optimized broad + interest + retargeting audiences</li><li>Scaled winning ad sets on performance signals</li></ul></div></div>
+        </div>
+        <div class="mrow c4">
+          <div class="mcrd"><div class="mch">Month 1</div><div class="mcs"><span>Revenue: <strong>₹3.04L</strong></span><span>Purchases: <strong>279</strong></span><span>ROAS: <strong>2.17</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 1 Screenshot</div><img src="images/p1-m1.png" loading="lazy" alt="Month 1"><div class="ic">Month 1 Performance</div></div></div>
+          <div class="mcrd"><div class="mch">Month 2</div><div class="mcs"><span>Revenue: <strong>₹1.93L</strong></span><span>Purchases: <strong>289</strong></span><span>ROAS: <strong>3.63</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 2 Screenshot</div><img src="images/p1-m2.png" loading="lazy" alt="Month 2"><div class="ic">Month 2 Performance</div></div></div>
+          <div class="mcrd"><div class="mch">Month 3</div><div class="mcs"><span>Revenue: <strong>₹5.26L</strong></span><span>Purchases: <strong>882</strong></span><span>ROAS: <strong>3.88</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 3 Screenshot</div><img src="images/p1-m3.png" loading="lazy" alt="Month 3"><div class="ic">Month 3 Performance</div></div></div>
+          <div class="mcrd"><div class="mch">Combined</div><div class="mcs"><span>Spend: <strong>₹10.23L</strong></span><span>Purchases: <strong>1,450</strong></span><span>Revenue: <strong>₹34L</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Combined Screenshot</div><img src="images/p1-combined.png" loading="lazy" alt="Combined"><div class="ic">Overall Campaign</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Total Spend</div><div class="prv">₹10.23L</div></div>
+          <div class="prs"><div class="prl">Revenue</div><div class="prv">₹34L</div></div>
+          <div class="prs"><div class="prl">Purchases</div><div class="prv">1,450</div></div>
+          <div class="prs"><div class="prl">Final ROAS</div><div class="prv">3.3x</div></div>
+        </div>
+        <div class="achips"><span class="achip2">🔧 Funnel Restructuring</span><span class="achip2">🎨 Creative Testing</span><span class="achip2">🎯 Audience Optimization</span></div>
+      </div></div>
+    </div>
+
+    <!-- 02 Women's Fashion -->
+    <div class="acc-card" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">02</span>
+        <div class="acc-info">
+          <div class="acc-title">D2C Women's Fashion Brand</div>
+          <div class="acc-summary"><span>₹81L Revenue</span><span class="achip">3,803 Purchases</span><span class="achip">4.92x ROAS</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Meta Ads</span><span class="acc-tag">D2C</span><span class="acc-tag">Scaling</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Campaign Execution &amp; Scaling</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Conversion (Purchase)</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Meta Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Scale revenue while maintaining strong profitability and improving ROAS across Meta Ads for a high-volume fashion brand.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">Managing high ad spend while maintaining efficiency. Needed consistent scaling without increasing cost per purchase.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Controlled budget increase across campaigns</li><li>Continuous creative refresh to avoid fatigue</li><li>Focused on high-performing audience segments</li><li>Optimized funnel for better conversion rates</li></ul></div></div>
+        </div>
+        <div class="mrow c4">
+          <div class="mcrd"><div class="mch">Month 1</div><div class="mcs"><span>ROAS: <strong>4.42</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 1 Screenshot</div><img src="images/p2-m1.png" loading="lazy" alt="Month 1"><div class="ic">Month 1 — Base Performance</div></div></div>
+          <div class="mcrd"><div class="mch">Month 2</div><div class="mcs"><span>ROAS: <strong>4.97</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 2 Screenshot</div><img src="images/p2-m2.png" loading="lazy" alt="Month 2"><div class="ic">Month 2 — Optimized Scaling</div></div></div>
+          <div class="mcrd"><div class="mch">Month 3</div><div class="mcs"><span>ROAS: <strong>5.35</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 3 Screenshot</div><img src="images/p2-m3.png" loading="lazy" alt="Month 3"><div class="ic">Month 3 — Peak Performance</div></div></div>
+          <div class="mcrd"><div class="mch">Combined</div><div class="mcs"><span>Spend: <strong>₹16.5L</strong></span><span>Purchases: <strong>3,803</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Combined Screenshot</div><img src="images/p2-combined.png" loading="lazy" alt="Combined"><div class="ic">Final Result</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Spend</div><div class="prv">₹16.5L</div></div>
+          <div class="prs"><div class="prl">Revenue</div><div class="prv">₹81L</div></div>
+          <div class="prs"><div class="prl">Purchases</div><div class="prv">3,803</div></div>
+          <div class="prs"><div class="prl">ROAS</div><div class="prv">4.92x</div></div>
+        </div>
+        <div class="achips"><span class="achip2">📈 Budget Scaling</span><span class="achip2">🎨 Creative Refresh</span><span class="achip2">🎯 Audience Expansion</span><span class="achip2">🔁 Retargeting Funnel</span></div>
+      </div></div>
+    </div>
+
+    <!-- 03 Men's Trousers -->
+    <div class="acc-card" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">03</span>
+        <div class="acc-info">
+          <div class="acc-title">D2C Men's Trousers Brand (Cargo &amp; Fashion)</div>
+          <div class="acc-summary"><span>₹4.58L Spend</span><span class="achip">775 Purchases</span><span class="achip">5.04x ROAS</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Meta Ads</span><span class="acc-tag">D2C</span><span class="acc-tag">Optimization</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Campaign Execution &amp; Optimization</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Conversion (Purchase)</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Meta Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Drive profitable purchase growth while scaling ad spend efficiently for trendy cargo and modern fashion trousers.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">Transition from initial learning phase to aggressive scaling while maintaining strong ROAS in a competitive fashion segment.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Scaled budgets gradually from learning to peak phase</li><li>High-performing creatives for cargo &amp; trendy fits</li><li>Optimized for fashion-forward buyer audiences</li><li>Balanced scaling efficiency at every stage</li></ul></div></div>
+        </div>
+        <div class="mrow c4">
+          <div class="mcrd"><div class="mch">Month 1</div><div class="mcs"><span>ROAS: <strong>3.53</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 1 Screenshot</div><img src="images/p3-m1.png" loading="lazy" alt="Month 1"><div class="ic">Month 1 — Learning Phase</div></div></div>
+          <div class="mcrd"><div class="mch">Month 2</div><div class="mcs"><span>ROAS: <strong>6.99</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 2 Screenshot</div><img src="images/p3-m2.png" loading="lazy" alt="Month 2"><div class="ic">Month 2 — Peak Scaling</div></div></div>
+          <div class="mcrd"><div class="mch">Month 3</div><div class="mcs"><span>ROAS: <strong>4.01</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 3 Screenshot</div><img src="images/p3-m3.png" loading="lazy" alt="Month 3"><div class="ic">Month 3 — Stable Phase</div></div></div>
+          <div class="mcrd"><div class="mch">Combined</div><div class="mcs"><span>Spend: <strong>₹4.58L</strong></span><span>Purchases: <strong>775</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Combined Screenshot</div><img src="images/p3-combined.png" loading="lazy" alt="Combined"><div class="ic">Final Result</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Total Spend</div><div class="prv">₹4.58L</div></div>
+          <div class="prs"><div class="prl">Purchases</div><div class="prv">775</div></div>
+          <div class="prs"><div class="prl">ROAS</div><div class="prv">5.04x</div></div>
+        </div>
+        <div class="achips"><span class="achip2">🎨 Creative Testing</span><span class="achip2">📉 CPA Reduction</span><span class="achip2">📈 Budget Scaling</span></div>
+      </div></div>
+    </div>
+
+    <!-- 04 Men's Shirts -->
+    <div class="acc-card" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">04</span>
+        <div class="acc-info">
+          <div class="acc-title">D2C Men's Shirts Brand</div>
+          <div class="acc-summary"><span>₹7.36L Revenue</span><span class="achip">340 Purchases</span><span class="achip">2.49x ROAS</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Meta Ads</span><span class="acc-tag">D2C</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Campaign Execution &amp; Optimization</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Conversion (Purchase)</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Meta Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Increase purchase volume while improving efficiency for printed and embroidered shirts.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">Inconsistent ROAS across months and fluctuating performance required continuous optimization to stabilize results.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Creative testing to identify winning designs</li><li>Optimized campaigns for better cost per purchase</li><li>Refined targeting for style-specific audiences</li><li>Gradual scaling based on performance signals</li></ul></div></div>
+        </div>
+        <div class="mrow c4">
+          <div class="mcrd"><div class="mch">Month 1</div><div class="mcs"><span>ROAS: <strong>3.17</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 1 Screenshot</div><img src="images/p4-m1.png" loading="lazy" alt="Month 1"><div class="ic">Month 1 — Strong Start</div></div></div>
+          <div class="mcrd"><div class="mch">Month 2</div><div class="mcs"><span>ROAS: <strong>2.14</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 2 Screenshot</div><img src="images/p4-m2.png" loading="lazy" alt="Month 2"><div class="ic">Month 2 — Drop Phase</div></div></div>
+          <div class="mcrd"><div class="mch">Month 3</div><div class="mcs"><span>ROAS: <strong>2.34</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 3 Screenshot</div><img src="images/p4-m3.png" loading="lazy" alt="Month 3"><div class="ic">Month 3 — Recovery</div></div></div>
+          <div class="mcrd"><div class="mch">Combined</div><div class="mcs"><span>Spend: <strong>₹2.95L</strong></span><span>Purchases: <strong>340</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Combined Screenshot</div><img src="images/p4-combined.png" loading="lazy" alt="Combined"><div class="ic">Final Result</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Spend</div><div class="prv">₹2.95L</div></div>
+          <div class="prs"><div class="prl">Revenue</div><div class="prv">₹7.36L</div></div>
+          <div class="prs"><div class="prl">Purchases</div><div class="prv">340</div></div>
+          <div class="prs"><div class="prl">ROAS</div><div class="prv">2.49x</div></div>
+        </div>
+        <div class="achips"><span class="achip2">🔄 Retargeting Setup</span><span class="achip2">🎯 Lookalike Audiences</span><span class="achip2">📊 Funnel Optimization</span></div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEAD GEN -->
+<section id="leadgen" class="sec alt">
+  <div class="cst">
+    <div><div class="eyebrow">Case Studies</div><h2 class="sec-title rv">Lead Generation &amp;<br>Call Campaigns</h2></div>
+    <div class="pbadge rv"><span class="d" style="background:var(--accent2)"></span>Google &amp; Meta Ads</div>
+  </div>
+  <div class="acc-list" id="leadList">
+
+    <!-- 05 Healthcare -->
+    <div class="acc-card" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">05</span>
+        <div class="acc-info">
+          <div class="acc-title">Healthcare Call Campaign (Paincure Hospital)</div>
+          <div class="acc-summary"><span>21,131 Calls</span><span class="achip">₹11.76 CPL</span><span class="achip">₹2.48L Spend</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Lead Gen</span><span class="acc-tag">Healthcare</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Call Campaign Execution</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Call Ads</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Meta Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Generate high-intent inbound calls for hospital services while maintaining a low cost per call.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">Healthcare is a competitive category with high CPL. Needed to maintain call quality while scaling volume efficiently.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Killed old high-CPL campaigns, relaunched with new strategy</li><li>Optimized specifically for call objective</li><li>Targeted high-intent healthcare audiences</li><li>Tracked 20-sec &amp; 60-sec call duration for quality</li></ul></div></div>
+        </div>
+        <div class="mrow c1">
+          <div class="mcrd"><div class="mch">Campaign Results</div><div class="mcs"><span>Total Calls: <strong>21,131</strong></span><span>Ad Spend: <strong>₹2.48L</strong></span><span>CPL: <strong>₹11.76</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Healthcare Campaign Screenshot</div><img src="images/p5-calls.png" loading="lazy" alt="Healthcare Calls"><div class="ic">Healthcare Call Results</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Total Calls</div><div class="prv">21,131</div></div>
+          <div class="prs"><div class="prl">Ad Spend</div><div class="prv">₹2.48L</div></div>
+          <div class="prs"><div class="prl">CPL</div><div class="prv">₹11.76</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 06 B2B Bulk -->
+    <div class="acc-card" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">06</span>
+        <div class="acc-info">
+          <div class="acc-title">B2B Bulk Men's T-Shirt Lead Campaign</div>
+          <div class="acc-summary"><span>275 Leads</span><span class="achip">₹9.24 CPL</span><span class="achip">₹2.5K Spend</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Lead Gen</span><span class="acc-tag">B2B</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Lead Campaign Execution</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Lead Generation</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Meta Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Generate bulk order leads from businesses, events, and corporate buyers while maintaining a very low CPL.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">B2B lead generation typically has higher CPL and lower intent. Needed high volume with strong lead quality simultaneously.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Instant lead forms optimized for bulk buyers</li><li>Targeted corporate, event &amp; wholesale audiences</li><li>Low frequency to avoid ad fatigue</li><li>High-intent creatives for bulk order angles</li></ul></div></div>
+        </div>
+        <div class="mrow c1">
+          <div class="mcrd"><div class="mch">Campaign Results</div><div class="mcs"><span>Total Leads: <strong>275</strong></span><span>Spend: <strong>₹2.5K</strong></span><span>CPL: <strong>₹9.24</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload B2B Campaign Screenshot</div><img src="images/p6-leads.png" loading="lazy" alt="B2B Leads"><div class="ic">B2B Lead Performance</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Total Leads</div><div class="prv">275</div></div>
+          <div class="prs"><div class="prl">Spend</div><div class="prv">₹2.5K</div></div>
+          <div class="prs"><div class="prl">CPL</div><div class="prv">₹9.24</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 07 Activewear -->
+    <div class="acc-card" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">07</span>
+        <div class="acc-info">
+          <div class="acc-title">B2B Activewear Bulk Orders Campaign</div>
+          <div class="acc-summary"><span>223 Leads</span><span class="achip">₹14.68 CPL</span><span class="achip">₹3.2K Spend</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Lead Gen</span><span class="acc-tag">Activewear</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Lead Campaign Execution</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Lead Generation</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Meta Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Acquire high-quality bulk leads for activewear from gyms, sports teams, and corporate groups at scalable CPL.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">B2B fitness segment requires precise targeting to reach gyms and teams. Needed to balance lead volume with quality.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Niche audiences: gyms, sports teams, corporate groups</li><li>Lead form campaigns for bulk inquiries</li><li>Stable CPL through consistent creative performance</li><li>Scaled based on lead quality signals</li></ul></div></div>
+        </div>
+        <div class="mrow c1">
+          <div class="mcrd"><div class="mch">Campaign Results</div><div class="mcs"><span>Total Leads: <strong>223</strong></span><span>Spend: <strong>₹3.2K</strong></span><span>CPL: <strong>₹14.68</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Activewear Campaign Screenshot</div><img src="images/p7-leads.png" loading="lazy" alt="Activewear Leads"><div class="ic">Activewear Lead Performance</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Total Leads</div><div class="prv">223</div></div>
+          <div class="prs"><div class="prl">Spend</div><div class="prv">₹3.2K</div></div>
+          <div class="prs"><div class="prl">CPL</div><div class="prv">₹14.68</div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GOOGLE ADS -->
+<section id="google" class="sec">
+  <div class="cst">
+    <div><div class="eyebrow">Case Studies</div><h2 class="sec-title rv">Google Ads</h2></div>
+    <div class="pbadge rv"><span class="d" style="background:#fbbc04"></span>Search + Performance Max</div>
+  </div>
+  <div class="acc-list" id="googleList">
+
+    <!-- 08 E-commerce Google -->
+    <div class="acc-card" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">08</span>
+        <div class="acc-info">
+          <div class="acc-title">Google Ads — Women's Fashion Brand (E-commerce)</div>
+          <div class="acc-summary"><span>₹23L Revenue</span><span class="achip">1,005 Conversions</span><span class="achip">6.19x ROAS</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Google Ads</span><span class="acc-tag">E-commerce</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Google Ads Optimization</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Search + Performance Max</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Google Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Drive high-quality purchases while improving ROAS and reducing CPA using Search and Performance Max campaigns.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">Needed to scale consistently while improving efficiency across multiple campaign types with limited starting data.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Performance Max as primary conversion driver</li><li>High-intent keyword optimization on Search</li><li>Smart bidding strategy to reduce CPA over time</li><li>Scaled based on ROAS and conversion trends</li></ul></div></div>
+        </div>
+        <div class="mrow c4">
+          <div class="mcrd"><div class="mch">Month 1</div><div class="mcs"><span>ROAS: <strong>5.56</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 1 Screenshot</div><img src="images/p8-m1.png" loading="lazy" alt="Month 1"><div class="ic">Month 1 — Initial Phase</div></div></div>
+          <div class="mcrd"><div class="mch">Month 2</div><div class="mcs"><span>ROAS: <strong>6.28</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 2 Screenshot</div><img src="images/p8-m2.png" loading="lazy" alt="Month 2"><div class="ic">Month 2 — Optimization</div></div></div>
+          <div class="mcrd"><div class="mch">Month 3</div><div class="mcs"><span>ROAS: <strong>6.61</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Month 3 Screenshot</div><img src="images/p8-m3.png" loading="lazy" alt="Month 3"><div class="ic">Month 3 — Peak Scaling</div></div></div>
+          <div class="mcrd"><div class="mch">Combined</div><div class="mcs"><span>Spend: <strong>₹3.7L</strong></span><span>Conversions: <strong>1,005</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Combined Screenshot</div><img src="images/p8-combined.png" loading="lazy" alt="Combined"><div class="ic">Final Result</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Spend</div><div class="prv">₹3.7L</div></div>
+          <div class="prs"><div class="prl">Revenue</div><div class="prv">₹23L</div></div>
+          <div class="prs"><div class="prl">Conversions</div><div class="prv">1,005</div></div>
+          <div class="prs"><div class="prl">ROAS</div><div class="prv">6.19x</div></div>
+        </div>
+        <div class="achips"><span class="achip2">🔍 Keyword Optimization</span><span class="achip2">⚡ PMax Structure</span><span class="achip2">📊 Smart Bidding</span></div>
+      </div></div>
+    </div>
+
+    <!-- 09 Education -->
+    <div class="acc-card" data-acc>
+      <div class="acc-head" onclick="toggleCard(this)">
+        <span class="acc-num">09</span>
+        <div class="acc-info">
+          <div class="acc-title">School Lead Generation (Google Ads)</div>
+          <div class="acc-summary"><span>534 Leads</span><span class="achip">₹32 CPL</span><span class="achip">₹17K Spend</span></div>
+        </div>
+        <div class="acc-side">
+          <div class="acc-tags"><span class="acc-tag">Google Ads</span><span class="acc-tag">Education</span></div>
+          <div class="acc-toggle">+</div>
+        </div>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <div class="pmeta">
+          <div class="pmi"><div class="pml">Role</div><div class="pmv">Lead Gen Campaign Execution</div></div>
+          <div class="pmi"><div class="pml">Campaign Type</div><div class="pmv">Search + Display</div></div>
+          <div class="pmi"><div class="pml">Platform</div><div class="pmv">Google Ads</div></div>
+        </div>
+        <div class="pblocks">
+          <div class="pblock"><div class="pbh gn">🎯 Objective</div><div class="pbb">Generate school admission inquiries while maintaining a low CPL and high lead quality.</div></div>
+          <div class="pblock"><div class="pbh pu">⚠️ Challenge</div><div class="pbb">Needed to balance lead volume and quality while optimizing across multiple campaign types with limited budget.</div></div>
+          <div class="pblock"><div class="pbh or">🧠 Strategy</div><div class="pbb"><ul><li>Performance Max as primary lead driver</li><li>High-intent search queries optimized</li><li>Refined targeting to improve lead quality</li><li>Reduced CPL through continuous bid optimization</li></ul></div></div>
+        </div>
+        <div class="mrow c1">
+          <div class="mcrd"><div class="mch">Campaign Results</div><div class="mcs"><span>Total Leads: <strong>534</strong></span><span>Spend: <strong>₹17K</strong></span><span>CPL: <strong>₹32</strong></span></div><div class="ibox" onclick="openLB(this)"><div class="ii">🖼</div><div class="il">Upload Education Campaign Screenshot</div><img src="images/p9-education.png" loading="lazy" alt="Education Leads"><div class="ic">School Lead Campaign</div></div></div>
+        </div>
+        <div class="presults">
+          <div class="prs"><div class="prl">Total Leads</div><div class="prv">534</div></div>
+          <div class="prs"><div class="prl">Spend</div><div class="prv">₹17K</div></div>
+          <div class="prs"><div class="prl">CPL</div><div class="prv">₹32</div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="sec alt">
+  <div class="eyebrow">How I Work</div>
+  <h2 class="sec-title rv">My Process</h2>
+  <p class="sec-body rv d1">A systematic approach that turns ad spend into predictable, profitable growth.</p>
+  <div class="pgrid">
+    <div class="pcrd rv d1"><div class="pn">01</div><h3>Research &amp; Audit</h3><p>Deep dive into your market, competition, and current funnel to identify bottlenecks and growth opportunities.</p></div>
+    <div class="pcrd rv d2"><div class="pn">02</div><h3>Campaign Structuring</h3><p>Build campaigns with proper architecture for prospecting, retargeting, and retention across all funnel stages.</p></div>
+    <div class="pcrd rv d3"><div class="pn">03</div><h3>Creative Testing</h3><p>Systematic A/B testing of creatives, copy, and angles to rapidly surface winners and cut losers fast.</p></div>
+    <div class="pcrd rv d4"><div class="pn">04</div><h3>Scaling Strategy</h3><p>Controlled vertical and horizontal scaling with budget management to maximize ROAS at higher volume.</p></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec">
+  <div class="eyebrow">Expertise</div>
+  <h2 class="sec-title rv">Skills &amp; Tools</h2>
+  <div class="sgrid">
+    <div class="stile rv d1"><div class="sti">📱</div><div class="stn">Meta Ads</div><div class="sts">Facebook &amp; Instagram</div></div>
+    <div class="stile rv d2"><div class="sti">🔍</div><div class="stn">Google Ads</div><div class="sts">Search, PMax &amp; Display</div></div>
+    <div class="stile rv d3"><div class="sti">🎯</div><div class="stn">Funnel Strategy</div><div class="sts">Full-funnel planning</div></div>
+    <div class="stile rv d4"><div class="sti">🧪</div><div class="stn">A/B Testing</div><div class="sts">Creative &amp; audience</div></div>
+    <div class="stile rv d1"><div class="sti">🔄</div><div class="stn">Retargeting</div><div class="sts">Pixel &amp; catalog</div></div>
+    <div class="stile rv d2"><div class="sti">📈</div><div class="stn">Scaling</div><div class="sts">Profitable growth</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec alt">
+  <div class="cgrid">
+    <div>
+      <div class="eyebrow">Get In Touch</div>
+      <h2 class="ch rv">Let's scale your<br>brand <em>profitably.</em></h2>
+      <p class="cs2 rv d1">Ready to turn your ad spend into predictable revenue? Let's build something great together.</p>
+      <div style="display:flex;gap:0.85rem;flex-wrap:wrap" class="rv d2">
+        <a href="mailto:sanjeevg0217@gmail.com" class="btn btn-primary">Send Email →</a>
+        <a href="https://wa.me/917200536221" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div class="cbox rv d2">
+      <a href="mailto:sanjeevg0217@gmail.com" class="clink"><div class="cico g">✉️</div><div class="ctxt"><strong>Email</strong><span>sanjeevg0217@gmail.com</span></div></a>
+      <a href="https://wa.me/917200536221" target="_blank" class="clink"><div class="cico w">💬</div><div class="ctxt"><strong>WhatsApp</strong><span>+91 7200536221</span></div></a>
+      <a href="tel:+917200536221" class="clink"><div class="cico p">📞</div><div class="ctxt"><strong>Phone</strong><span>+91 7200536221</span></div></a>
+      <a href="resume.pdf" download class="btn btn-ghost" style="justify-content:center;margin-top:0.4rem">⬇ Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fn">⚠️ Brand names are anonymized due to confidentiality agreements. All performance data is real and verified.</div>
+  <div class="fl">SG<span>.</span></div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="closeLB(event)">
+  <div class="lbx" onclick="closeLB()">✕</div>
+  <img src="" id="lbImg" alt="">
+  <div class="lbcap" id="lbCap"></div>
+</div>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*0.13;ry+=(my-ry)*0.13;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.acc-head,.ibox,.stile,.pcrd').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.8)';curR.style.borderColor='rgba(0,245,170,0.65)';curR.style.width='44px';curR.style.height='44px'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';curR.style.borderColor='rgba(0,245,170,0.35)';curR.style.width='34px';curR.style.height='34px'});
+});
+
+/* NAV */
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>{navEl.classList.toggle('scrolled',scrollY>30);updateNav()},{ passive:true });
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+const secs=document.querySelectorAll('section[id]'),links=document.querySelectorAll('.nav-links a');
+function updateNav(){
+  let c='';secs.forEach(s=>{if(scrollY>=s.offsetTop-130)c=s.id});
+  links.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+c)a.classList.add('active')});
+}
+links.forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+/* REVEAL */
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')})},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* ACCORDION — mutual exclusive per list */
+function toggleCard(head){
+  const card=head.closest('.acc-card');
+  const list=card.closest('.acc-list');
+  const wasOpen=card.classList.contains('open');
+  list.querySelectorAll('.acc-card.open').forEach(c=>c.classList.remove('open'));
+  if(!wasOpen)card.classList.add('open');
+}
+
+/* LIGHTBOX */
+function openLB(box){
+  const img=box.querySelector('img');
+  const cap=box.querySelector('.ic');
+  const lbImg=document.getElementById('lbImg');
+  if(img&&img.src&&img.naturalWidth>0){lbImg.src=img.src;lbImg.alt=img.alt||''}else{lbImg.src=''}
+  document.getElementById('lbCap').textContent=cap?cap.textContent:'';
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLB(e){
+  if(e&&e.target!==document.getElementById('lb')&&!e.target.classList.contains('lbx'))return;
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('lb').classList.remove('open');document.body.style.overflow=''}});
+document.querySelectorAll('.ibox').forEach(box => {
+
+  const img = box.querySelector('img');
+  const icon = box.querySelector('.ii');
+  const label = box.querySelector('.il');
+
+  if (!img) return;
+
+  img.addEventListener('load', () => {
+    if(icon) icon.style.display='none';
+    if(label) label.style.display='none';
+  });
+
+  img.addEventListener('error', () => {
+    if(icon) icon.style.display='block';
+    if(label) label.style.display='block';
+  });
+
+  if(img.complete && img.naturalWidth > 0){
+    if(icon) icon.style.display='none';
+    if(label) label.style.display='none';
+  }
+
+});
+</script>
+</body>
+</html>
